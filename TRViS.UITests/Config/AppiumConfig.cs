@@ -78,7 +78,7 @@ public static class AppiumConfig
 		["selfHeal"] = false, // self-healing remaps exact-id probes (StartHome.Title matched the Settings title)
 		["deviceName"] = Env("BS_DEVICE", "Google Pixel 8"),
 		["osVersion"] = Env("BS_OS_VERSION", "14.0"),
-		["projectName"] = Env("BS_PROJECT_NAME", "trvis-regression"),
+		["projectName"] = Env("BS_PROJECT_NAME", "trvis-kritansh"),
 		["buildName"] = Env("BS_BUILD_NAME", "trvis fixing"),
 		["sessionName"] = Env("BS_SESSION_NAME", Env("BS_BUILD_NAME", "trvis")),
 	};
