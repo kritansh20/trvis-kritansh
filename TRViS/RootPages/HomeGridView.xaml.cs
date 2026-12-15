@@ -263,8 +263,8 @@ public partial class HomeGridView : Grid
 			);
 
 		ServerIconImage.Source = decoded ? source : null;
-		ServerIconImage.IsVisible = decoded;
-		LoaderInfoGlyphLabel.IsVisible = !decoded;
+		ServerIconImage.IsVisible = decoded && !isDark;
+		LoaderInfoGlyphLabel.IsVisible = !ServerIconImage.IsVisible;
 	}
 
 	// ----- Two-step picker (WorkGroup -> Work) -----

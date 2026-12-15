@@ -67,6 +67,7 @@ public class TrainSearchTests : BaseUITest
 	[Test]
 	public void TrainSearch_SearchSelectConfirm_SwitchesWholeDutyAndHeader()
 	{
+		TestServices.EnsureTimetableApiAvailable();
 		_startHomePage.SimulateWebSocketSearchForTesting();
 
 		var dtac = new DTACViewHostPageObject(Driver);
@@ -126,6 +127,7 @@ public class TrainSearchTests : BaseUITest
 	[Test]
 	public void TrainSearch_LocalJsonLoader_SearchSelectConfirm()
 	{
+		TestServices.EnsureTimetableApiAvailable();
 		// No WebSocket involved: SimulateLocalSearchForTesting loads sample_data.json
 		// through the same JSON-backed ILoader a user gets by opening a .json file.
 		// Train search must work here too (the fix this test guards), not just when

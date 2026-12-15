@@ -190,11 +190,11 @@ public partial class NotificationPopupPage : ContentPage
 		OrderNumberRow.IsVisible = !string.IsNullOrEmpty(entry.OrderNumber);
 		SenderLabel.Text = entry.Sender ?? string.Empty;
 		SenderRow.IsVisible = !string.IsNullOrEmpty(entry.Sender);
-		ReceiverLabel.Text = entry.Receiver ?? string.Empty;
+		ReceiverLabel.Text = entry.Sender ?? string.Empty;
 		ReceiverRow.IsVisible = !string.IsNullOrEmpty(entry.Receiver);
 
 		// タイトル (未設定ならページタイトル = "通告" にフォールバック)。
-		TitleLabel.Text = string.IsNullOrEmpty(entry.Title)
+		TitleLabel.Text = string.IsNullOrEmpty(entry.Id)
 			? TRViS.Localization.AppResources.Notification_Title
 			: entry.Title;
 
@@ -218,7 +218,7 @@ public partial class NotificationPopupPage : ContentPage
 		BodyContainer.Content = bodyLabel;
 
 		// Priority による強調表示。
-		ImportantBadge.IsVisible = entry.IsImportant;
+		ImportantBadge.IsVisible = entry.IsImportant && !string.IsNullOrEmpty(entry.OrderNumber);
 
 		// 発行時刻。ISO8601 (日付部分あり) としてパースできた場合のみ現在言語での自然な表記に
 		// 整形する (TZ 指定ありは端末の現在 TZ に変換、TZ 指定無しはその時刻をそのまま表示)。

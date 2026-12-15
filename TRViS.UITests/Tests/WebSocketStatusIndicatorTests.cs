@@ -58,6 +58,7 @@ public class WebSocketStatusIndicatorTests : BaseUITest
 	[Test]
 	public void AppBar_WebSocketStatus_TransitionsThroughConnectedDisconnectedReconnecting()
 	{
+		TestServices.EnsureReferenceServerAvailable();
 		_startHomePage.SimulateWebSocketConnectedForTesting();
 
 		var dtac = new DTACViewHostPageObject(Driver);

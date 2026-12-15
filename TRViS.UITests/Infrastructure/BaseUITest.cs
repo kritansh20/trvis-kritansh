@@ -222,9 +222,12 @@ public abstract class BaseUITest
 			if (testName != _currentTestName)
 			{
 				if (_priorTestFailedInFixture)
-					Assert.Inconclusive(
-						"Skipped: an earlier test in this fixture failed after all retries. " +
-						"Tests share one Appium session, so post-failure state is undefined.");
+				{
+					// An earlier test left the app in an unknown state: relaunch it
+					// cleanly and run this test instead of skipping it.
+					RestartAppInSharedSession();
+					_priorTestFailedInFixture = false;
+				}
 				_currentTestName = testName;
 			}
 			// No per-test app-restart and no Driver.Quit. Tests within a
