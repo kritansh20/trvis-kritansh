@@ -88,7 +88,7 @@ public static class AutomationIds
 		public const string TestClearTimetablesButton = "StartHome.TestClearTimetablesButton";
 		// Writes the canonical SelectFileDialog fixture (root file + sub-folder
 		// with another file) into TimetableFileDirectory.
-		public const string TestSeedSampleFilesButton = "StartHome.TestSeedSampleFixturesButton";
+		public const string TestSeedSampleFilesButton = "StartHome.TestSeedSampleFilesButton";
 		// Wipes TimetableFileDirectory + nulls FilePickerProvider.OverrideForTesting.
 		// Tests call this in SetUp because iOS noReset:true keeps the documents
 		// folder warm across sessions and the override static survives Driver.Quit().
@@ -414,7 +414,7 @@ public static class AutomationIds
 		/// </summary>
 		public static class Banner
 		{
-			public const string Root = "Notification.Banner.Root";
+			public const string Root = "Notification.Banner";
 			public const string Summary = "Notification.Banner.Summary";
 			public const string AcknowledgeButton = "Notification.Banner.AcknowledgeButton";
 			public const string Chevron = "Notification.Banner.Chevron";

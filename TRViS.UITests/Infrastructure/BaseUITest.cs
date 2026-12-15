@@ -226,6 +226,9 @@ public abstract class BaseUITest
 					// An earlier test left the app in an unknown state: relaunch it
 					// cleanly and run this test instead of skipping it.
 					RestartAppInSharedSession();
+					// clearApp wipes SharedPreferences, so the privacy consent is gone
+					// and must be re-accepted by the next AcceptPrivacyPolicyIfNeeded.
+					PrivacyAcceptedInCurrentSession = false;
 					_priorTestFailedInFixture = false;
 				}
 				_currentTestName = testName;
