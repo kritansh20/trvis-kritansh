@@ -20,9 +20,6 @@ namespace TRViS.UITests.Tests;
 [Infrastructure.RetryAllTests(2)] // see AppLaunchTests for rationale
 public class SelectFileDialogTests : BaseUITest
 {
-	private static bool _sqliteConnectionWarm;
-	private static bool _browseFallbackPrimed;
-
 	// Share one Appium session across all tests in this fixture (iOS only).
 	// See BaseUITest.ShareSessionAcrossTestsInFixture for details.
 	protected override bool ShareSessionAcrossTestsInFixture => true;
@@ -171,12 +168,9 @@ public class SelectFileDialogTests : BaseUITest
 		// Dialog dismisses on successful load. The load is async (Task.Run on the
 		// threadpool) plus the modal pop animation; on a remote real device each
 		// Appium round-trip adds latency, so wait for the dismissal instead of a fixed sleep.
-		// The first open of the fixture reuses the SQLite connection the seed step
-		// just warmed, so it pops almost at once; later opens re-read the schema.
-		var dismissDeadline = DateTime.UtcNow.AddSeconds(_sqliteConnectionWarm ? 20 : 1);
-		_sqliteConnectionWarm = true;
+		var dismissDeadline = DateTime.UtcNow.AddSeconds(20);
 		while (DateTime.UtcNow < dismissDeadline && dialog.IsFileListVisible())
-			Thread.Sleep(250);
+			Thread.Sleep(1000);
 
 		// FileList no longer findable ⇒ modal popped ⇒ load succeeded.
 		// FileList still findable ⇒ TryLoadFileAsync caught an exception, the
@@ -332,10 +326,7 @@ public class SelectFileDialogTests : BaseUITest
 		// Override returns a valid file synchronously, then the dialog runs the
 		// real load+dismiss path. Poll for the post-load Home-mode state for the
 		// same reason as TapFileCard_LoadsFileAndDismissesModal.
-		// The override hands back an in-memory stream, so the first load skips disk I/O.
-		var homeModeTimeout = _browseFallbackPrimed ? 10 : 1;
-		_browseFallbackPrimed = true;
-		Assert.That(_startHomePage.IsWorkGroupListVisible(timeoutSeconds: homeModeTimeout), Is.True,
+		Assert.That(_startHomePage.IsWorkGroupListVisible(timeoutSeconds: 10), Is.True,
 			"After the override returns a valid file the modal should dismiss and StartHome should be in Home mode.");
 	}
 
