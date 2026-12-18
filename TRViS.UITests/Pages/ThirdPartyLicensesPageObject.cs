@@ -13,9 +13,7 @@ public class ThirdPartyLicensesPageObject : PageObject
 	// Visible only when hosted as a modal (StartHomePage footer link). The
 	// flyout entry was removed once Home gained the footer link, so this is
 	// now the only way TPL is reached.
-	// Use a 60 s budget: the TPL page renders a large markdown list and on a
-	// remote real device the first paint can exceed the default 30 s.
-	public AppiumElement ModalCloseButton => WaitForElement(AutomationIds.ThirdParty.ModalCloseButton, TimeSpan.FromSeconds(60));
+	public AppiumElement ModalCloseButton => WaitForElement(AutomationIds.ThirdParty.ModalCloseButton);
 
 	public bool IsDisplayed()
 	{

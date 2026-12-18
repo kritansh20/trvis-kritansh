@@ -83,9 +83,7 @@ public class StartHomePageObject : PageObject
 	public AppiumElement TestSeedHorizontalTimetableButton => FindByAutomationId(AutomationIds.StartHome.TestSeedHorizontalTimetableButton);
 	public AppiumElement TestSeedSqliteButton => FindByAutomationId(AutomationIds.StartHome.TestSeedSqliteButton);
 	public AppiumElement TestClearTimetablesButton => FindByAutomationId(AutomationIds.StartHome.TestClearTimetablesButton);
-	// Use WaitForElement: the seam button may not be immediately interactable
-	// after ClearSampleFilesForTesting() completes (layout settling).
-	public AppiumElement TestSeedSampleFilesButton => WaitForElement(AutomationIds.StartHome.TestSeedSampleFilesButton);
+	public AppiumElement TestSeedSampleFilesButton => FindByAutomationId(AutomationIds.StartHome.TestSeedSampleFilesButton);
 	public AppiumElement TestClearSampleFilesButton => FindByAutomationId(AutomationIds.StartHome.TestClearSampleFilesButton);
 	public AppiumElement TestSetupBrowseFallbackButton => FindByAutomationId(AutomationIds.StartHome.TestSetupBrowseFallbackButton);
 	public AppiumElement TestSeedNextTrainSelectionButton => FindByAutomationId(AutomationIds.StartHome.TestSeedNextTrainSelectionButton);
@@ -320,14 +318,7 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public ThirdPartyLicensesPageObject OpenThirdPartyLicenses()
 	{
-		// On Android the footer buttons can render below the visible viewport
-		// (e.g. Samsung Galaxy Tab A9 Plus where the nav bar overlaps the
-		// content area). Use FindByAutomationId (implicit wait, no Displayed
-		// check) so the element is found even when partially off-screen.
-		if (IsAndroid)
-			FindByAutomationId(AutomationIds.StartHome.ThirdPartyLicensesButton).Click();
-		else
-			WaitForElement(AutomationIds.StartHome.ThirdPartyLicensesButton, TimeSpan.FromSeconds(30)).Click();
+		WaitForElement(AutomationIds.StartHome.ThirdPartyLicensesButton, TimeSpan.FromSeconds(30)).Click();
 		return new ThirdPartyLicensesPageObject(Driver);
 	}
 
@@ -395,15 +386,7 @@ public class StartHomePageObject : PageObject
 	/// tests in a fixture that shares one Appium session, so each test starts
 	/// from "no loader" regardless of where the previous test left things.
 	/// </summary>
-	public void ClearLoaderForTesting()
-	{
-		TestClearLoaderButton.Click();
-		// Poll until LoadDemoButton is visible (Start mode) so the next test's
-		// LoadSample() call doesn't race the Home→Start mode-switch animation
-		// (TRANSITION_MS ≈ 380ms). On a remote real device the transition can
-		// take longer than on a local emulator.
-		PollDisplayed(AutomationIds.StartHome.LoadDemoButton, timeoutSeconds: 5);
-	}
+	public void ClearLoaderForTesting() => TestClearLoaderButton.Click();
 
 	public AppiumElement TestFreezeClockButton => FindByAutomationId(AutomationIds.StartHome.TestFreezeClockButton);
 	public AppiumElement TestForceLightThemeButton => FindByAutomationId(AutomationIds.StartHome.TestForceLightThemeButton);
@@ -474,19 +457,12 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public void SimulateWebSocketDisconnectForTesting()
 	{
-		// TestSimulateWebSocketDisconnectButton sets a non-connected
-		// WebSocketNetworkSyncService as AppViewModel.Loader and flips
-		// IsServerConnectionLost=true, putting Home into the #261
-		// "サーバー未接続 + 再接続" state. This seam is reachable from Start mode
-		// (no prior loader required). The previous implementation incorrectly
-		// used TestSimulateWebSocketConnectedButton (which navigates to DTAC),
-		// so IsReconnectButtonVisible() on StartHome always returned false.
 		for (var attempt = 0; attempt < 2; attempt++)
 		{
 			var deadline = DateTime.UtcNow.AddSeconds(10);
 			while (DateTime.UtcNow < deadline)
 			{
-				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketDisconnectButton);
+				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketConnectedButton);
 				if (button is not null)
 				{
 					button.Click();

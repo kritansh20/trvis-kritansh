@@ -146,12 +146,9 @@ public class DTACViewHostPageObject : PageObject
 			// The seam lives in the timetable Grid's last row. On a short (landscape
 			// phone) viewport that row is below the fold and UIAutomator2 omits
 			// off-screen views, so scroll the timetable down until it is in the tree.
-			// Use more swipe attempts on tablet devices where the timetable is taller.
-			for (int i = 0; i < 10 && !PollDisplayed(AutomationIds.DTAC.TestColumnVisibilitySeam, 2); i++)
+			for (int i = 0; i < 6 && !PollDisplayed(AutomationIds.DTAC.TestColumnVisibilitySeam, 2); i++)
 				TrySwipeUp();
-			// Use a 60 s budget: on a remote real device each swipe + poll round-trip
-			// adds latency and the seam may need more time to scroll into view.
-			return WaitForElement(AutomationIds.DTAC.TestColumnVisibilitySeam, TimeSpan.FromSeconds(60));
+			return WaitForElement(AutomationIds.DTAC.TestColumnVisibilitySeam);
 		}
 	}
 
@@ -202,11 +199,7 @@ public class DTACViewHostPageObject : PageObject
 		=> FindCustomControl(AutomationIds.DTAC.LocationServiceButton, "\uE0C8", "ON", "OFF");
 
 	public AppiumElement OpenCloseButton => FindByAutomationId(AutomationIds.DTAC.OpenCloseButton);
-	// Use WaitForElement: the timetable tab content renders asynchronously after
-	// SwitchToTimetableTab() and may not be in the accessibility tree immediately.
-	// Use a 60 s budget: on a remote real device the tab content can take longer
-	// than the default 30 s to render.
-	public AppiumElement TimetableScrollView => WaitForElement(AutomationIds.DTAC.TimetableScrollView, TimeSpan.FromSeconds(60));
+	public AppiumElement TimetableScrollView => FindByAutomationId(AutomationIds.DTAC.TimetableScrollView);
 	public AppiumElement VerticalTimetableView => FindByAutomationId(AutomationIds.DTAC.VerticalTimetableView);
 	public AppiumElement NextTrainButton => WaitForElement(AutomationIds.DTAC.NextTrainButton);
 
