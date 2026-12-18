@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+	<RunConfiguration>
+		<EnvironmentVariables>
+			<UITEST_PLATFORM>android</UITEST_PLATFORM>
+		</EnvironmentVariables>
+	</RunConfiguration>
+	<TestRunParameters>
+		<Parameter name="platform" value="android" />
+		<Parameter name="appPath" value="bs://1e0362b0ae46664a49500a0ef035e148aa13dfcf" />
+		<Parameter name="appiumUrl" value="https://hub-cloud.browserstack.com/wd/hub" />
+	</TestRunParameters>
+</RunSettings>

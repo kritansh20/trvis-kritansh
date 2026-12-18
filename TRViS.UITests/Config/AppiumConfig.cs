@@ -76,7 +76,7 @@ public static class AppiumConfig
 		["accessKey"] = Env("BROWSERSTACK_ACCESS_KEY", ""),
 		["appiumVersion"] = "2.19.0",
 		["selfHeal"] = false, // self-healing remaps exact-id probes (StartHome.Title matched the Settings title)
-		["deviceName"] = Env("BS_DEVICE", "Google Pixel 8"),
+		["deviceName"] = Env("BS_DEVICE", "Samsung Galaxy Tab A9 Plus"),
 		["osVersion"] = Env("BS_OS_VERSION", "14.0"),
 		["projectName"] = Env("BS_PROJECT_NAME", "trvis-kritansh"),
 		["buildName"] = Env("BS_BUILD_NAME", "trvis-kritansh nightly"),
