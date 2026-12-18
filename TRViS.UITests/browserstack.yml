@@ -6,8 +6,8 @@ platforms:
     platformVersion: "14.0"
 parallelsPerPlatform: 1
 browserstackLocal: false
-projectName: trvis-regression
-buildName: trvis-full-suite
+projectName: trvis-kritansh
+buildName: trvis-kritansh nightly
 buildIdentifier: "regression-5"
 testObservability: true
 debug: true
