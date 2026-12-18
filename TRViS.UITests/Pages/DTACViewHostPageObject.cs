@@ -204,7 +204,9 @@ public class DTACViewHostPageObject : PageObject
 	public AppiumElement OpenCloseButton => FindByAutomationId(AutomationIds.DTAC.OpenCloseButton);
 	// Use WaitForElement: the timetable tab content renders asynchronously after
 	// SwitchToTimetableTab() and may not be in the accessibility tree immediately.
-	public AppiumElement TimetableScrollView => WaitForElement(AutomationIds.DTAC.TimetableScrollView);
+	// Use a 60 s budget: on a remote real device the tab content can take longer
+	// than the default 30 s to render.
+	public AppiumElement TimetableScrollView => WaitForElement(AutomationIds.DTAC.TimetableScrollView, TimeSpan.FromSeconds(60));
 	public AppiumElement VerticalTimetableView => FindByAutomationId(AutomationIds.DTAC.VerticalTimetableView);
 	public AppiumElement NextTrainButton => WaitForElement(AutomationIds.DTAC.NextTrainButton);
 

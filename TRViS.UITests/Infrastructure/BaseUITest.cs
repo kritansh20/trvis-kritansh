@@ -290,6 +290,12 @@ public abstract class BaseUITest
 		TryExecuteScript("mobile: clearApp",
 			new Dictionary<string, object> { { "appId", AppPackage } });
 
+		// mobile: clearApp wipes SharedPreferences, which resets the
+		// privacy-accepted flag on disk. Reset the in-memory flag too so
+		// AcceptPrivacyPolicyIfNeeded() does not fast-path past the
+		// acceptance flow on the next test's SetUp.
+		PrivacyAcceptedInCurrentSession = false;
+
 		// Activate (launch the cleared app via its launcher activity).
 		Driver.ExecuteScript("mobile: activateApp",
 			new Dictionary<string, object> { { "appId", AppPackage } });
