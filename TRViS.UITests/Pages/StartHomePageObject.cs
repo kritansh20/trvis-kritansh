@@ -260,24 +260,6 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public void LoadSample()
 	{
-		// The LoadDemoButton sits at the very bottom edge of the screen on some
-		// devices (e.g. Samsung Galaxy Tab A9 Plus). On Android, scroll it into
-		// view before tapping so it is fully visible and interactable.
-		if (IsAndroid)
-		{
-			try
-			{
-				// Use mobile:scroll to bring the button into the viewport.
-				Driver.ExecuteScript("mobile: scroll", new System.Collections.Generic.Dictionary<string, object>
-				{
-					["strategy"] = "accessibility id",
-					["selector"] = AutomationIds.StartHome.LoadDemoButton,
-					["direction"] = "down",
-				});
-			}
-			catch { /* not scrollable or already visible — proceed with direct tap */ }
-		}
-
 		LoadDemoButton.Click();
 
 		if (IsWorkGroupListVisible(timeoutSeconds: 12))
@@ -413,7 +395,15 @@ public class StartHomePageObject : PageObject
 	/// tests in a fixture that shares one Appium session, so each test starts
 	/// from "no loader" regardless of where the previous test left things.
 	/// </summary>
-	public void ClearLoaderForTesting() => TestClearLoaderButton.Click();
+	public void ClearLoaderForTesting()
+	{
+		TestClearLoaderButton.Click();
+		// Poll until LoadDemoButton is visible (Start mode) so the next test's
+		// LoadSample() call doesn't race the Home→Start mode-switch animation
+		// (TRANSITION_MS ≈ 380ms). On a remote real device the transition can
+		// take longer than on a local emulator.
+		PollDisplayed(AutomationIds.StartHome.LoadDemoButton, timeoutSeconds: 5);
+	}
 
 	public AppiumElement TestFreezeClockButton => FindByAutomationId(AutomationIds.StartHome.TestFreezeClockButton);
 	public AppiumElement TestForceLightThemeButton => FindByAutomationId(AutomationIds.StartHome.TestForceLightThemeButton);
