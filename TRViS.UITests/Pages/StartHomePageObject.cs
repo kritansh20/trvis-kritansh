@@ -23,10 +23,7 @@ public class StartHomePageObject : PageObject
 	// is dismissing back to this page.
 	public AppiumElement ConnectServerButton => WaitForElement(AutomationIds.StartHome.ConnectServerButton);
 	public AppiumElement SelectFileButton => FindByAutomationId(AutomationIds.StartHome.SelectFileButton);
-	// Use WaitForElement: the button is at the bottom edge of the screen and may
-	// not be interactable immediately after AcceptPrivacyPolicyIfNeeded or
-	// ClearLoaderForTesting completes (layout animation still settling).
-	public AppiumElement LoadDemoButton => WaitForElement(AutomationIds.StartHome.LoadDemoButton);
+	public AppiumElement LoadDemoButton => FindByAutomationId(AutomationIds.StartHome.LoadDemoButton);
 
 	// Start mode — privacy / footer.
 	public AppiumElement PrivacyReconfirmBanner => FindByAutomationId(AutomationIds.StartHome.PrivacyReconfirmBanner);
@@ -263,6 +260,24 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public void LoadSample()
 	{
+		// The LoadDemoButton sits at the very bottom edge of the screen on some
+		// devices (e.g. Samsung Galaxy Tab A9 Plus). On Android, scroll it into
+		// view before tapping so it is fully visible and interactable.
+		if (IsAndroid)
+		{
+			try
+			{
+				// Use mobile:scroll to bring the button into the viewport.
+				Driver.ExecuteScript("mobile: scroll", new System.Collections.Generic.Dictionary<string, object>
+				{
+					["strategy"] = "accessibility id",
+					["selector"] = AutomationIds.StartHome.LoadDemoButton,
+					["direction"] = "down",
+				});
+			}
+			catch { /* not scrollable or already visible — proceed with direct tap */ }
+		}
+
 		LoadDemoButton.Click();
 
 		if (IsWorkGroupListVisible(timeoutSeconds: 12))
@@ -323,7 +338,14 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public ThirdPartyLicensesPageObject OpenThirdPartyLicenses()
 	{
-		WaitForElement(AutomationIds.StartHome.ThirdPartyLicensesButton, TimeSpan.FromSeconds(30)).Click();
+		// On Android the footer buttons can render below the visible viewport
+		// (e.g. Samsung Galaxy Tab A9 Plus where the nav bar overlaps the
+		// content area). Use FindByAutomationId (implicit wait, no Displayed
+		// check) so the element is found even when partially off-screen.
+		if (IsAndroid)
+			FindByAutomationId(AutomationIds.StartHome.ThirdPartyLicensesButton).Click();
+		else
+			WaitForElement(AutomationIds.StartHome.ThirdPartyLicensesButton, TimeSpan.FromSeconds(30)).Click();
 		return new ThirdPartyLicensesPageObject(Driver);
 	}
 
