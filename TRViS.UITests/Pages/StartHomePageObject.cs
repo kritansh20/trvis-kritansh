@@ -23,7 +23,10 @@ public class StartHomePageObject : PageObject
 	// is dismissing back to this page.
 	public AppiumElement ConnectServerButton => WaitForElement(AutomationIds.StartHome.ConnectServerButton);
 	public AppiumElement SelectFileButton => FindByAutomationId(AutomationIds.StartHome.SelectFileButton);
-	public AppiumElement LoadDemoButton => FindByAutomationId(AutomationIds.StartHome.LoadDemoButton);
+	// Use WaitForElement: the button is at the bottom edge of the screen and may
+	// not be interactable immediately after AcceptPrivacyPolicyIfNeeded or
+	// ClearLoaderForTesting completes (layout animation still settling).
+	public AppiumElement LoadDemoButton => WaitForElement(AutomationIds.StartHome.LoadDemoButton);
 
 	// Start mode — privacy / footer.
 	public AppiumElement PrivacyReconfirmBanner => FindByAutomationId(AutomationIds.StartHome.PrivacyReconfirmBanner);
@@ -83,7 +86,9 @@ public class StartHomePageObject : PageObject
 	public AppiumElement TestSeedHorizontalTimetableButton => FindByAutomationId(AutomationIds.StartHome.TestSeedHorizontalTimetableButton);
 	public AppiumElement TestSeedSqliteButton => FindByAutomationId(AutomationIds.StartHome.TestSeedSqliteButton);
 	public AppiumElement TestClearTimetablesButton => FindByAutomationId(AutomationIds.StartHome.TestClearTimetablesButton);
-	public AppiumElement TestSeedSampleFilesButton => FindByAutomationId(AutomationIds.StartHome.TestSeedSampleFilesButton);
+	// Use WaitForElement: the seam button may not be immediately interactable
+	// after ClearSampleFilesForTesting() completes (layout settling).
+	public AppiumElement TestSeedSampleFilesButton => WaitForElement(AutomationIds.StartHome.TestSeedSampleFilesButton);
 	public AppiumElement TestClearSampleFilesButton => FindByAutomationId(AutomationIds.StartHome.TestClearSampleFilesButton);
 	public AppiumElement TestSetupBrowseFallbackButton => FindByAutomationId(AutomationIds.StartHome.TestSetupBrowseFallbackButton);
 	public AppiumElement TestSeedNextTrainSelectionButton => FindByAutomationId(AutomationIds.StartHome.TestSeedNextTrainSelectionButton);
@@ -457,12 +462,19 @@ public class StartHomePageObject : PageObject
 	/// </summary>
 	public void SimulateWebSocketDisconnectForTesting()
 	{
+		// TestSimulateWebSocketDisconnectButton sets a non-connected
+		// WebSocketNetworkSyncService as AppViewModel.Loader and flips
+		// IsServerConnectionLost=true, putting Home into the #261
+		// "サーバー未接続 + 再接続" state. This seam is reachable from Start mode
+		// (no prior loader required). The previous implementation incorrectly
+		// used TestSimulateWebSocketConnectedButton (which navigates to DTAC),
+		// so IsReconnectButtonVisible() on StartHome always returned false.
 		for (var attempt = 0; attempt < 2; attempt++)
 		{
 			var deadline = DateTime.UtcNow.AddSeconds(10);
 			while (DateTime.UtcNow < deadline)
 			{
-				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketConnectedButton);
+				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketDisconnectButton);
 				if (button is not null)
 				{
 					button.Click();
