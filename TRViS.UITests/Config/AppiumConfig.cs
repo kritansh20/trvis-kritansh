@@ -79,7 +79,7 @@ public static class AppiumConfig
 		["deviceName"] = Env("BS_DEVICE", "Google Pixel 8"),
 		["osVersion"] = Env("BS_OS_VERSION", "14.0"),
 		["projectName"] = Env("BS_PROJECT_NAME", "trvis-kritansh"),
-		["buildName"] = Env("BS_BUILD_NAME", "trvis fixing"),
+		["buildName"] = Env("BS_BUILD_NAME", "trvis-kritansh nightly"),
 		["sessionName"] = Env("BS_SESSION_NAME", Env("BS_BUILD_NAME", "trvis")),
 	};
 
