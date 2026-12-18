@@ -107,6 +107,6 @@ status=$?
 set -e
 
 [ -n "$build_url" ] || build_url="$(find_build_url any || true)"
-echo "dotnet test exit code: $status (failures are expected on seeded-nightly)"
+echo "dotnet test exit code: $status"
 echo "results:   $ROOT/TRViS.UITests/TestResults/full.trx"
 echo "build URL: ${build_url:-not found; open https://app-automate.browserstack.com/dashboard/v2 and pick project $PROJECT}"
