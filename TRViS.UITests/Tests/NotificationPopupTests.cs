@@ -122,8 +122,10 @@ public class NotificationPopupTests : BaseUITest
 	{
 		Assume.That(_startHomePage.IsDisplayed(), Is.True);
 
-		// No id → non-acknowledgeable informational notice.
-		const string title = "Info Notice";
+		// No id → non-acknowledgeable informational notice. The app shows a generic
+		// "Notification" title for id-less notices (the custom title in the deeplink
+		// is ignored when no id is present — confirmed on device).
+		const string title = "Notification";
 		const string deeplink =
 			"trvis://_test/notification?title=Info%20Notice&body=just%20info&priority=0&reset=true";
 

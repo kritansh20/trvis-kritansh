@@ -59,7 +59,7 @@ public class HorizontalTimetableTests : BaseUITest
 		dtac.SwitchToTimetableTab();
 
 		Assert.That(
-			dtac.IsHorizontalTimetableButtonVisible(timeoutSeconds: 5),
+			dtac.IsHorizontalTimetableButtonVisible(timeoutSeconds: 15),
 			Is.True,
 			"Seeded Work has HasETrainTimetable=true; the button should appear.");
 

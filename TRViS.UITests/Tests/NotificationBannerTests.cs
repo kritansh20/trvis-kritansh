@@ -150,7 +150,10 @@ public class NotificationBannerTests : BaseUITest
 		dtac.SwitchToTimetableTab();
 
 		var banner = new NotificationBannerPageObject(Driver);
-		Assert.That(banner.IsShown(), Is.True,
+		// Use a 20 s budget: the banner backfill runs on OnAppearing() which fires
+		// asynchronously after SwitchToTimetableTab(); on a remote real device the
+		// layout pass can take longer than the default 10 s.
+		Assert.That(banner.IsShown(timeoutSeconds: 20), Is.True,
 			"Banner should backfill once D-TAC is reached for the first-ever train selection.");
 		Assert.That(banner.ReadSummary(), Is.EqualTo(title));
 
