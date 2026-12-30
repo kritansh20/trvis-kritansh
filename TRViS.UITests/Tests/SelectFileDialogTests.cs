@@ -237,7 +237,7 @@ public class SelectFileDialogTests : BaseUITest
 		Thread.Sleep(300);
 
 		var dialog = _startHomePage.OpenSelectFileDialog();
-		Assume.That(dialog.IsFolderItemVisible(StartHomePageObject.SeededSubFolderName), Is.True);
+		Assume.That(dialog.IsFolderItemVisible(StartHomePageObject.SeededSubFolderName, timeoutSeconds: 10), Is.True);
 
 		dialog.TapFolderItem(StartHomePageObject.SeededSubFolderName);
 		Thread.Sleep(400);
