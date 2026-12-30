@@ -88,7 +88,7 @@ public static class AutomationIds
 		public const string TestClearTimetablesButton = "StartHome.TestClearTimetablesButton";
 		// Writes the canonical SelectFileDialog fixture (root file + sub-folder
 		// with another file) into TimetableFileDirectory.
-		public const string TestSeedSampleFilesButton = "StartHome.TestSeedSampleFixturesButton";
+		public const string TestSeedSampleFilesButton = "StartHome.TestSeedSampleFilesButton";
 		// Wipes TimetableFileDirectory + nulls FilePickerProvider.OverrideForTesting.
 		// Tests call this in SetUp because iOS noReset:true keeps the documents
 		// folder warm across sessions and the override static survives Driver.Quit().
@@ -475,6 +475,6 @@ public static class AutomationIds
 	{
 		public const string LicenseList = "ThirdParty.LicenseList";
 		// Visible only when the page is hosted as a modal (asModal:true).
-		public const string ModalCloseButton = "ThirdParty.CloseButton";
+		public const string ModalCloseButton = "ThirdParty.ModalCloseButton";
 	}
 }
