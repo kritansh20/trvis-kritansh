@@ -289,6 +289,7 @@ public abstract class BaseUITest
 		// equivalence).
 		TryExecuteScript("mobile: clearApp",
 			new Dictionary<string, object> { { "appId", AppPackage } });
+		PrivacyAcceptedInCurrentSession = false;
 
 		// Activate (launch the cleared app via its launcher activity).
 		Driver.ExecuteScript("mobile: activateApp",
