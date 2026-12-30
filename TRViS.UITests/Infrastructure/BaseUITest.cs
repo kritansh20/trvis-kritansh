@@ -264,6 +264,9 @@ public abstract class BaseUITest
 	/// </summary>
 	private void RestartAppInSharedSession()
 	{
+		// The restart wipes app data, so the privacy consent has to be given again.
+		PrivacyAcceptedInCurrentSession = false;
+
 		switch (_platform)
 		{
 			case TestPlatform.Android:

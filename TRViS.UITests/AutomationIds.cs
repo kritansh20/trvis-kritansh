@@ -414,7 +414,7 @@ public static class AutomationIds
 		/// </summary>
 		public static class Banner
 		{
-			public const string Root = "Notification.Banner.Root";
+			public const string Root = "Notification.Banner";
 			public const string Summary = "Notification.Banner.Summary";
 			public const string AcknowledgeButton = "Notification.Banner.AcknowledgeButton";
 			public const string Chevron = "Notification.Banner.Chevron";
